@@ -802,6 +802,16 @@
   color: var(--editorial-muted);
 }
 
+.editorial-site .invited-talk-details {
+  font-size: 13px;
+}
+
+.editorial-site .invited-talk-details a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+}
+
 .editorial-site .service-group {
   padding: 22px 0;
   border-color: var(--editorial-line);
