@@ -802,7 +802,8 @@
   color: var(--editorial-muted);
 }
 
-.editorial-site .invited-talk-details {
+.editorial-site .resume-item .invited-talk-details {
+  color: var(--coral);
   font-size: 13px;
 }
 
