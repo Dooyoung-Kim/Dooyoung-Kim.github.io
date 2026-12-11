@@ -748,16 +748,13 @@
   border-radius: 4px;
 }
 
-/* Experience — section title rail + chronological rows. */
+/* Experience */
 .editorial-site .resume-page .section-block {
   padding: 92px 0 112px;
 }
 
 .editorial-site .resume-section {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 0 54px;
-  padding: 54px 0 32px;
+  padding: 40px 0 28px;
   border-bottom: 1px solid var(--editorial-line);
 }
 
@@ -765,24 +762,12 @@
   padding-top: 0;
 }
 
-.editorial-site .resume-section > .profile-kicker {
-  grid-column: 1;
-  grid-row: 1;
-  margin-top: 8px;
-}
-
 .editorial-site .resume-section > h2 {
-  grid-column: 2;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
   color: var(--editorial-ink);
   font-size: 34px;
   font-weight: 500;
   letter-spacing: -0.035em;
-}
-
-.editorial-site .resume-section > .resume-list,
-.editorial-site .resume-section > .service-groups {
-  grid-column: 2;
 }
 
 .editorial-site .resume-item {
@@ -1038,7 +1023,6 @@
   .editorial-site .section-light .project-key-card,
   .editorial-site .section-dark .project-key-card,
   .editorial-site .value-card,
-  .editorial-site .resume-section,
   .editorial-site .collab-card,
   .editorial-site .collab-list-item {
     grid-template-columns: 1fr;
@@ -1127,20 +1111,8 @@
     height: 180px;
   }
 
-  .editorial-site .resume-section > .profile-kicker,
-  .editorial-site .resume-section > h2,
-  .editorial-site .resume-section > .resume-list,
-  .editorial-site .resume-section > .service-groups {
-    grid-column: 1;
-  }
-
-  .editorial-site .resume-section > .profile-kicker,
   .editorial-site .resume-section > h2 {
-    grid-row: auto;
-  }
-
-  .editorial-site .resume-section > h2 {
-    margin-bottom: 8px;
+    margin-bottom: 14px;
   }
 
   .editorial-site .resume-item {
