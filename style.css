@@ -5136,7 +5136,8 @@ a.pub-title-text { text-decoration: none; cursor: pointer; }
 
 @media (max-width: 734px) {
   .nav-wordmark {
-    display: none;
+    display: inline;
+    white-space: nowrap;
   }
 
   .profile-panel {
