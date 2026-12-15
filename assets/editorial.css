@@ -502,8 +502,16 @@
   font-weight: 500;
 }
 
-.editorial-site .btn-pill::after {
-  content: "  →";
+.editorial-site .icon-tail { white-space: nowrap; }
+.editorial-site .ui-icon {
+  display: inline-block;
+  vertical-align: -.14em;
+  flex: none;
+  pointer-events: none;
+}
+.editorial-site .news-scroll-btn .ui-icon { width: 18px; height: 18px; }
+.editorial-site :is(.pub-year-header, .pub-chip, .news-card-date, .showcase-eyebrow) {
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* Research — full-width editorial essays instead of product cards. */
@@ -1235,10 +1243,12 @@
 .spotlight-art video.current { opacity: 1; z-index: 1; }
 .spotlight-art video.previous { opacity: 1; }
 .spotlight figcaption div:not([hidden]) { display: flex; gap: 6px; }
-.spotlight [data-toggle] { font-size: 15px; }
-@media (max-width: 400px) {
-  .spotlight figcaption a { flex-wrap: wrap; gap: 2px; }
-  .spotlight figcaption a span { flex-basis: 100%; }
+.spotlight [data-toggle]:not(.is-paused) .play,
+.spotlight [data-toggle].is-paused .pause { display: none; }
+.spotlight button .ui-icon { width: 20px; height: 20px; }
+.spotlight [data-toggle] .ui-icon { width: 18px; height: 18px; }
+@media (max-width: 430px) {
+  .spotlight figcaption a { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   .spotlight-art video { transition: none; }
@@ -1249,8 +1259,8 @@
 .research-demo figcaption { color: var(--editorial-muted); font-size: 14px; line-height: 1.5; margin-top: 12px; }
 .spotlight img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; object-position: center; border-radius: 10px; }
 .spotlight figcaption { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-.spotlight figcaption span { color: var(--editorial-muted); font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 400; }
-.spotlight button { border: 1px solid #ccd1dc; border-radius: 50%; width: 42px; height: 42px; font-size: 20px; background: white; color: inherit; cursor: pointer; }
+.spotlight figcaption span { color: var(--editorial-muted); font-variant-numeric: tabular-nums lining-nums; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: .02em; white-space: nowrap; }
+.spotlight button { display: grid; place-items: center; padding: 0; font: inherit; appearance: none; border: 1px solid #ccd1dc; border-radius: 50%; width: 42px; height: 42px; background: white; color: inherit; cursor: pointer; }
 .spotlight button:hover { background: var(--editorial-soft); border-color: var(--editorial-muted); }
 .editorial-site #about, .editorial-site #focus, .editorial-site .section-block:has(.project-showcase),
 .editorial-site .people-page .section-block, .editorial-site .resume-page .section-block {
@@ -1311,8 +1321,6 @@
 .editorial-site .pub-item { scroll-margin-top: 124px; }
 .editorial-site .pub-search input { font-family: inherit; font-size: 16px; }
 .editorial-site .footer .footer-bottom { max-width: none; }
-.editorial-site #analyticsConsent { border-radius: 10px; box-shadow: 0 6px 25px #131c3226; padding: 16px 20px; }
-.editorial-site #analyticsConsent button { border-radius: 6px; }
 @media (min-width: 900px) {
   .editorial-site .page-header .container:has(.research-title) {
     display: grid;
@@ -1354,7 +1362,7 @@
   .vision-actions a:first-child { padding: 12px 14px; }
   .editorial-site .vision-motto { letter-spacing: .045em; font-size: clamp(10px,2.75vw,12px); }
 
-  .spotlight figcaption a { font-size: 14px; gap: 8px; }
+  .spotlight figcaption a { font-size: 14px; gap: 2px 8px; flex-wrap: wrap; }
   .editorial-site .personal-summary .profile-img { width: 110px; }
   .editorial-site .focus-card img, .editorial-site .focus-card picture { width: 100%; height: auto; aspect-ratio: 16/9; }
   .editorial-site .focus-card picture img { height: 100%; }

@@ -30,7 +30,7 @@
 
   function sync() {
     const active = videos[current];
-    toggle.textContent = running ? 'Ⅱ' : '▶';
+    toggle.classList.toggle('is-paused', !running);
     toggle.setAttribute('aria-label', running ? 'Pause slideshow' : 'Play slideshow');
     caption.setAttribute('aria-live', running ? 'off' : 'polite');
     if (!running || !visible || document.hidden) {
@@ -57,7 +57,7 @@
     if (active.currentTime) active.currentTime = 0;
     image.alt = alt;
     art.href = caption.href = 'lab/research.html#' + id;
-    caption.querySelector('span').textContent = '0' + (current + 1) + ' / 0' + slides.length;
+    caption.querySelector('span').textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
     caption.lastChild.textContent = ' ' + title;
     sync();
   }
