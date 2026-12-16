@@ -4,15 +4,18 @@ function dates(){
   const parts=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts().map(x=>[x.type,+x.value]))
   return [0,1].map(i=>new Date(Date.UTC(parts.year,parts.month-1,parts.day+i)).toISOString().slice(0,10))
 }
-let writing=false
+let writing=false, polling=false, lastDraw=""
 let idx=0,folder,manual=false,request=0,shown=''
 const statusText=s=>el('status').textContent=s
 function clear(){
+  lastDraw=''
   el('app').hidden=true
   el('app').removeAttribute('href')
   el('cards').replaceChildren()
 }
 function draw(data,state){
+  const key=JSON.stringify([data,state?.pending,!!state?.phone,!!state?.live,state&&[...state.marks]])
+  if(key===lastDraw)return
   clear()
   if(data.date!==dates()[idx] || !Array.isArray(data.goals)||data.goals.length>5)throw Error()
   const rows=data.goals.map(s=>{
@@ -23,7 +26,7 @@ function draw(data,state){
   statusText(data.date+'　·　'+rows.length+'개')
   if(state){
     const count=rows.filter(r=>state.marks.get(r[2])?.done).length
-    statusText(data.date+' · '+count+'/'+rows.length+' 완료 · '+(state.phone?'iPhone 기록 수신':'iPhone 기록 대기'))
+    statusText(data.date+' · '+count+'/'+rows.length+' 완료 · '+(state.pending?'iPhone 반영 대기':state.live?'iPhone 기록 일치':state.phone?'iPhone 기록 수신':'iPhone 기록 대기'))
   }
   rows.forEach(([rank,area,title,step],i)=>{
     const card=document.createElement('article')
@@ -39,6 +42,8 @@ function draw(data,state){
       button.onclick=async()=>{
         if(writing||!folder||data.date!==dates()[0])return
         writing=true
+        ++request
+        lastDraw=''
         const dir=folder
         button.disabled=true
         try{
@@ -52,6 +57,7 @@ function draw(data,state){
     }
     el('cards').append(card)
   })
+  lastDraw=key
   if(rows.length){
     el('app').href='lifequest-dkim://review/#'+encodeURIComponent(JSON.stringify(data))
     el('app').hidden=false
@@ -137,4 +143,11 @@ async function init(){
   try{const saved=await handle();if(saved&&!folder&&!manual){folder=saved;load()}}catch{}
 }
 init()
-setInterval(()=>{if(!writing&&!document.hidden&&(!manual||shown!==dates()[idx]))load()},10000)
+// Never overlap reads or replace an unchanged card while a button has focus.
+async function refresh(){
+  if(writing||polling||document.hidden||manual&&shown===dates()[idx]||!folder)return
+  polling=true
+  try{await load()}finally{polling=false}
+}
+document.addEventListener('visibilitychange',refresh)
+setInterval(refresh,850)

@@ -23,8 +23,14 @@ const progress = (() => {
     return marks
   }
   async function snapshot(dir,date){
-    const [phone,web]=await Promise.all([read(dir,date,'iphone'),read(dir,date,'web')])
-    return {phone,web,marks:merge(phone,web)}
+    const [phone,web,live]=await Promise.all(['iphone','web','live'].map(client=>read(dir,date,client)))
+    const received=merge(phone,live)
+    const marks=merge(phone,live,web)
+    const pending=[...marks.values()].some(m=>{
+      const ack=received.get(m.title)
+      return !ack || ack.stamp<m.stamp || ack.done!==m.done
+    })
+    return {phone,web,live,pending,marks}
   }
   async function update(dir,date,title,done){
     const run=async()=>{
