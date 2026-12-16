@@ -4,14 +4,15 @@ function dates(){
   const parts=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts().map(x=>[x.type,+x.value]))
   return [0,1].map(i=>new Date(Date.UTC(parts.year,parts.month-1,parts.day+i)).toISOString().slice(0,10))
 }
-let idx=1,folder,manual=false,request=0,shown=''
+let writing=false
+let idx=0,folder,manual=false,request=0,shown=''
 const statusText=s=>el('status').textContent=s
 function clear(){
   el('app').hidden=true
   el('app').removeAttribute('href')
   el('cards').replaceChildren()
 }
-function draw(data){
+function draw(data,state){
   clear()
   if(data.date!==dates()[idx] || !Array.isArray(data.goals)||data.goals.length>5)throw Error()
   const rows=data.goals.map(s=>{
@@ -20,10 +21,34 @@ function draw(data){
     return p
   }).sort((a,b)=>a[0].localeCompare(b[0]))
   statusText(data.date+'　·　'+rows.length+'개')
+  if(state){
+    const count=rows.filter(r=>state.marks.get(r[2])?.done).length
+    statusText(data.date+' · '+count+'/'+rows.length+' 완료 · '+(state.phone?'iPhone 기록 수신':'iPhone 기록 대기'))
+  }
   rows.forEach(([rank,area,title,step],i)=>{
     const card=document.createElement('article')
     for(const [tag,text] of [['b',(i===0&&rank==='P1'?'MAIN · ':'')+rank+' · '+area],['h3',title],['p',step]]){
       if(text){const item=document.createElement(tag);item.textContent=text;card.append(item)}
+    }
+    if(state){
+      const done=state.marks.get(title)?.done===true
+      const button=document.createElement('button')
+      button.textContent=done?'✓ 완료됨 · 취소':'완료하기'
+      button.setAttribute('aria-pressed',done)
+      button.setAttribute('aria-label',title+(done?' 완료 취소':' 완료'))
+      button.onclick=async()=>{
+        if(writing||!folder||data.date!==dates()[0])return
+        writing=true
+        const dir=folder
+        button.disabled=true
+        try{
+          if(await dir.requestPermission({mode:'readwrite'})!=='granted')throw Error()
+          await progress.update(dir,data.date,title,!done)
+          if(dir===folder)await load()
+        }catch{button.disabled=false;statusText('저장하지 못했습니다. 읽기·쓰기 권한을 확인하세요.')}
+        finally{writing=false}
+      }
+      card.append(button)
     }
     el('cards').append(card)
   })
@@ -40,10 +65,15 @@ async function load(){
   el('off').hidden=!folder
   if(!folder||manual){clear();statusText(date+' · 폴더를 연결하거나 파일을 여세요.');return}
   try{
+    const dir=folder
+    const permission=await dir.queryPermission({mode:'readwrite'})
+    if(id!==request)return
+    el('resume').hidden=permission==='granted'
     const file=await (await folder.getFileHandle(date+'.json')).getFile()
     if(file.size>16000)throw Error()
     const data=JSON.parse(await file.text())
-    if(id===request)draw(data)
+    const state=idx===0 ? await progress.snapshot(dir,date) : null
+    if(id===request)draw(data,state)
   }catch(e){
     if(id!==request)return
     clear()
@@ -67,15 +97,19 @@ async function handle(value){
     op.onerror=reject
   })
 }
+el('resume').onclick=async()=>{
+  try{if(await folder.requestPermission({mode:'readwrite'})==='granted')select(idx)
+  else statusText('읽기·쓰기 권한이 필요합니다.')}catch{statusText('폴더를 다시 선택하세요.')}
+}
 el('folder').onclick=async()=>{
   try{
     if(!window.showDirectoryPicker)return statusText('Mac Chrome에서 연결하거나 파일 열기를 사용하세요.')
-    const dir=await showDirectoryPicker({mode:'read'})
+    const dir=await showDirectoryPicker({mode:'readwrite'})
     if(dir.name!=='LifeQuest')return statusText('LifeQuest 전용 폴더만 선택하세요.')
     folder=dir;select(idx);await handle(dir)
   }catch(e){if(e.name!=='AbortError')statusText('폴더를 다시 선택해 주세요.')}
 }
-el('off').onclick=async()=>{folder=null;select(idx);await handle(null)}
+el('off').onclick=async()=>{folder=null;el("resume").hidden=true;select(idx);await handle(null)}
 function review(data){
   const i=dates().indexOf(data.date)
   if(i===-1)throw Error()
@@ -103,4 +137,4 @@ async function init(){
   try{const saved=await handle();if(saved&&!folder&&!manual){folder=saved;load()}}catch{}
 }
 init()
-setInterval(()=>{if(!document.hidden&&(!manual||shown!==dates()[idx]))load()},15000)
+setInterval(()=>{if(!writing&&!document.hidden&&(!manual||shown!==dates()[idx]))load()},10000)

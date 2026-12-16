@@ -10,10 +10,10 @@
 <p id="status" role="status"></p><div id="cards"></div>
 <a hidden id="app">iPhone에서 검토하기</a>
 <section><b>자동 연결</b><p>Mac의 Chrome에서 iCloud Drive 안의 LifeQuest 폴더만 선택하세요. 멜버른 오전 8시부터 내일의 목표를 확인할 수 있어요.</p>
-<button id="folder">폴더 연결</button><button hidden id="off">연결 해제</button>
+<button id="folder">읽기·쓰기 연결</button><button id="resume" hidden>권한 다시 허용</button><button hidden id="off">연결 해제</button>
 <label>파일 열기<input hidden id="file" type="file" accept=".json"></label></section>
 <details><summary>Muse에서 직접 가져오기</summary><p>날짜를 고른 뒤 한 줄에 목표 하나씩 붙여 넣으세요. 링크를 받은 사람은 내용을 볼 수 있어요. 민감한 정보는 제외하세요.</p>
 <textarea id="draft" rows="4" placeholder="P1 | 지성 | 초안 저장 | 첫 단락 열기"></textarea>
 <button id="preview">검토</button><button id="copy">전달 링크 복사</button></details>
-<p>이 페이지는 목표를 서버에 저장하지 않습니다. 연결한 폴더에서는 오늘과 내일의 날짜별 JSON 파일만 읽습니다.</p></main>
-<script src="./bridge.js"></script></html>
+<p>이 페이지는 목표를 서버에 저장하지 않습니다. 오늘의 Muse 목표는 완료와 취소가 양쪽에 반영됩니다. 완료 기록은 선택한 폴더에 별도 파일로 저장됩니다. iCloud 전송에 시간이 걸릴 수 있어요.</p></main>
+<script src="./progress.js?v=5"></script><script src="./bridge.js?v=5"></script></html>
