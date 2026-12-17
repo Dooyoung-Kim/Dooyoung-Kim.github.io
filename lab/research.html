@@ -64,10 +64,11 @@
         "@id": "https://dooyoung.me/#dooyoung-kim"
       },
       "citation": [
-        "https://link.springer.com/chapter/10.1007/978-3-032-37356-4_1",
-        "https://ieeexplore.ieee.org/document/11460307/",
         "https://www.computer.org/csdl/journal/tg/5555/01/11773335/2l7od3N2b84",
-        "https://ieeexplore.ieee.org/document/11468371"
+        "https://ieeexplore.ieee.org/document/11460307/",
+        "https://link.springer.com/chapter/10.1007/978-3-032-37356-4_1",
+        "https://ieeexplore.ieee.org/document/11468371",
+        "https://doi.org/10.1109/ISMAR-Adjunct68609.2025.00098"
       ]
     },
     {
@@ -82,7 +83,9 @@
       },
       "citation": [
         "https://doi.org/10.1109/ISMAR62088.2024.00142",
-        "https://ieeexplore.ieee.org/document/11520305"
+        "https://doi.org/10.1109/VR58804.2024.00099",
+        "https://ieeexplore.ieee.org/document/11520305",
+        "https://doi.org/10.1109/TVCG.2025.3616758"
       ]
     },
     {
@@ -96,7 +99,9 @@
       },
       "citation": [
         "https://ieeexplore.ieee.org/document/11468362",
-        "https://www.computer.org/csdl/proceedings-article/ismar/2026/256500a155/2lh4rOJuUUM"
+        "https://www.computer.org/csdl/proceedings-article/ismar/2026/256500a155/2lh4rOJuUUM",
+        "https://doi.org/10.1109/MCG.2025.3555901",
+        "https://ieeexplore.ieee.org/document/11192599/"
       ]
     }
   ]
@@ -140,8 +145,8 @@
     <div class="research-title"><p class="profile-kicker">Research</p>
     <h1 class="fade-in">What makes human experience transferable?</h1></div>
     <div class="research-intro">
-    <p>An expert pauses halfway through an assembly and turns a part around. A recording shows the turn. How can a learner tell what the expert noticed, or whether to make the same adjustment on a different model?</p>
-    <p>My work on mixed reality collaboration began with a similar problem in space. Two rooms can look quite different yet support the same activity. I study which relationships matter when an experience moves from one setting to another, and how XR and AI can help people recognise them.</p>
+    <p>An expert turns a part over before fitting it into place. A recording shows the movement. How can someone watching tell what the expert noticed and whether the same move would work on a different model?</p>
+    <p>I study how XR and AI can help one person learn from another’s experience. I ask what to record about an action, how to adapt it to a different space and how to tell whether someone can use what they learned on their own.</p>
     </div>
     <nav class="project-links" aria-label="Research themes">
       <a href="#xrmemory">Representation</a>
@@ -155,7 +160,7 @@
   <div class="project-showcase fade-in">
     <p class="showcase-eyebrow">01 · XRMemory</p>
     <h2 class="showcase-title">Representing Human Experience</h2>
-    <p class="showcase-deck">What must we capture about a place and the people in it to replay an experience elsewhere?</p>
+    <p class="showcase-deck">What should a recording preserve when an action moves to a different room?</p>
     <div class="research-media">
       <figure class="research-demo">
         <a href="images/ar-experience-4k.webp" target="_blank" rel="noopener" aria-label="Open the full-resolution AR recording and replay diagram">
@@ -174,17 +179,19 @@
     </div>
     <div class="project-keys">
       <div class="project-key-card">
-        <h3>From a room to a recording</h3>
-        <p>Imagine recording someone moving a cup between two tables. To replay that action in another room, we need to know which surfaces supported the cup and how the person moved between them.</p>
+        <h3>The problem</h3>
+        <p>Someone moves a cup from one table to another. In a room with shelves, where should the cup land? The answer depends on whether the person was putting it away or passing it to someone.</p>
       </div>
       <div class="project-key-card">
         <h3>Selected work</h3>
-        <p><a data-paper="mix3r" href="https://www.computer.org/csdl/journal/tg/5555/01/11773335/2l7od3N2b84">Mix3R</a> reconstructs an interactive 3D scene from one photograph and estimates what lies behind visible objects. <a data-paper="scenelinker" href="https://ieeexplore.ieee.org/document/11460307/">SceneLinker</a> uses relationships between objects in an RGB video to generate a 3D layout. <a data-paper="deworldsg" href="https://link.springer.com/chapter/10.1007/978-3-032-37356-4_1">DeWorldSG</a> combines depth measurements across frames with a world model to infer those relationships more consistently.</p>
-        <p><a data-paper="int3dnet" href="https://ieeexplore.ieee.org/document/11468371">Int3DNet</a> combines scene geometry with head and hand movements to predict where a person is likely to interact next.</p>
+        <div>
+          <p><a data-paper="mix3r" href="https://www.computer.org/csdl/journal/tg/5555/01/11773335/2l7od3N2b84">Mix3R</a> reconstructs a scene from one photo, estimating the background behind objects. <a data-paper="scenelinker" href="https://ieeexplore.ieee.org/document/11460307/">SceneLinker</a> uses video to infer how objects are arranged. <a data-paper="deworldsg" href="https://link.springer.com/chapter/10.1007/978-3-032-37356-4_1">DeWorldSG</a> combines depth measurements across frames to infer relationships such as which surface supports an object.</p>
+          <p><a data-paper="int3dnet" href="https://ieeexplore.ieee.org/document/11468371">Int3DNet</a> combines head and hand movements with scene geometry to predict where someone is likely to interact next. Our <a data-paper="mar-description" href="https://doi.org/10.1109/ISMAR-Adjunct68609.2025.00098">MAR-ED proposal</a> describes how to record an interaction and the change it causes for later replay.</p>
+        </div>
       </div>
       <div class="project-key-card">
         <h3>Open question</h3>
-        <p>When several objects lie within the predicted region, what additional evidence would tell us which one mattered to the person?</p>
+        <p>If two actions follow the same path, what evidence would help a replay system distinguish a handoff from putting the cup away?</p>
       </div>
     </div>
     <div class="project-links" style="margin-top:32px;">
@@ -198,7 +205,7 @@
   <div class="project-showcase fade-in">
     <p class="showcase-eyebrow">02 · XR Telepresence</p>
     <h2 class="showcase-title">Adapting Experience Across Contexts</h2>
-    <p class="showcase-deck">What can change between two rooms while people still work together?</p>
+    <p class="showcase-deck">What do collaborators need to share when their rooms have different layouts?</p>
     <div class="research-media">
       <figure class="research-demo">
         <a href="images/teaser_interactable_subspace-1200.webp" target="_blank" rel="noopener">
@@ -217,17 +224,19 @@
     </div>
     <div class="project-keys">
       <div class="project-key-card">
-        <h3>Spatial affordances</h3>
-        <p>Imagine two collaborators reaching for a shared virtual object. Placing it at identical coordinates could leave it out of reach for one person. I study how to align spaces around the actions each person can perform.</p>
+        <h3>The problem</h3>
+        <p>Two people assemble a Mars rover. One points to a wheel on a workbench. The other has a narrow desk. How can the second person tell which wheel to pick up and still reach it?</p>
       </div>
       <div class="project-key-card">
         <h3>Selected work</h3>
-        <p>In our <a href="publications.html#pub-spatial-affordance-subspace">ISMAR 2024 Best Paper</a>, we identify where each participant can perform the shared activity based on the layout of their room. Our <a data-paper="affine-transform" href="https://ieeexplore.ieee.org/document/11520305">2026 study of affine transformations</a> uses the positions and orientations of neighbouring objects to map connected interaction zones across rooms.</p>
-        <p>Our <a href="publications.html#pub-viewpoint-tolerant-depth">work on depth perception</a> asks how people viewing a shared display from different positions perceive depth.</p>
+        <div>
+          <p>Our <a data-paper="spatial-affordance-subspace" href="https://doi.org/10.1109/ISMAR62088.2024.00142">ISMAR 2024 Best Paper</a> separates the space everyone sees from the area each person can use. <a data-paper="object-registration" href="https://doi.org/10.1109/VR58804.2024.00099">Object Cluster Registration</a> matches groups of objects across rooms using the way they face one another.</p>
+          <p>Our <a data-paper="affine-transform" href="https://ieeexplore.ieee.org/document/11520305">affine mapping method</a> keeps work areas connected across rooms by matching nearby objects and their orientations. In our <a data-paper="viewpoint-tolerant-depth" href="https://doi.org/10.1109/TVCG.2025.3616758">wall display study</a>, people could perceive depth from off-centre positions, but increasing virtual depth too far weakened that perception.</p>
+        </div>
       </div>
       <div class="project-key-card">
         <h3>Open question</h3>
-        <p>When two people assemble a model together, which spatial relationships must they share to understand what the other person is pointing at?</p>
+        <p>When a wheel moves to a different spot on a collaborator’s desk, where should the pointing hand appear so both people understand the gesture?</p>
       </div>
     </div>
 
@@ -238,7 +247,7 @@
   <div class="project-showcase fade-in">
     <p class="showcase-eyebrow">03 · XR Apprenticeship</p>
     <h2 class="showcase-title">Learning from Others’ Experiences</h2>
-    <p class="showcase-deck">When does following an expert today help someone act independently tomorrow?</p>
+    <p class="showcase-deck">What does a learner need to see and feel before trying a task alone?</p>
     <div class="research-media">
       <figure class="research-demo">
         <a href="images/teaser_task_breakpoint-1200.webp" target="_blank" rel="noopener">
@@ -257,17 +266,19 @@
     </div>
     <div class="project-keys">
       <div class="project-key-card">
-        <h3>Finding the right example</h3>
-        <p>A learner holding a propeller may know exactly which connection to inspect but have no idea when it was made. How can the recording take them straight to that moment?</p>
+        <h3>The problem</h3>
+        <p>A learner can replay how an expert fits a propeller onto a drone. The recording shows the turn of the hand. How does the learner know when to stop turning?</p>
       </div>
       <div class="project-key-card">
         <h3>Selected work</h3>
-        <p><a data-paper="task-breakpoints" href="https://ieeexplore.ieee.org/document/11468362">Task Breakpoint Generation</a> tracks how parts form groups to identify steps in a VR assembly recording. <a data-paper="object-retrieval" href="https://www.computer.org/csdl/proceedings-article/ismar/2026/256500a155/2lh4rOJuUUM">Object-Driven Event Retrieval</a> lets people select parts on the finished model to revisit how they were joined.</p>
-        <p>In a study with 24 participants, people found the relevant events faster with the object interface than with a timeline marked with breakpoints. The advantage over a plain timeline varied by scenario.</p>
+        <div>
+          <p><a data-paper="task-breakpoints" href="https://ieeexplore.ieee.org/document/11468362">Task Breakpoint Generation</a> follows parts as they form groups to divide a recording into steps. With <a data-paper="object-retrieval" href="https://www.computer.org/csdl/proceedings-article/ismar/2026/256500a155/2lh4rOJuUUM">Object-Driven Event Retrieval</a>, a learner can select two parts on the assembled drone to revisit the moment they were joined.</p>
+          <p>What might practice feel like in XR? <a data-paper="meta-objects" href="https://doi.org/10.1109/MCG.2025.3555901">Meta-Objects</a> links the physical properties of an object to the feedback it gives when handled. In our <a data-paper="visuo-tactile-feedback" href="https://ieeexplore.ieee.org/document/11192599/">visuo-tactile feedback study</a>, we paired fingertip vibrations with different outlines around a virtual hand. Sharp outlines made surfaces feel rougher.</p>
+        </div>
       </div>
       <div class="project-key-card">
         <h3>Open question</h3>
-        <p>Does finding the right step help someone recognise when to do it differently? I plan to test learners later, without guidance, on a similar-looking assembly that requires a different action.</p>
+        <p>After practising with visual and tactile cues, can learners judge when to stop tightening an unfamiliar part once those cues are gone?</p>
       </div>
     </div>
 
